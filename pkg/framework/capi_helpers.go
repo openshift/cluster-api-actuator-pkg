@@ -8,7 +8,7 @@ import (
 
 	configv1 "github.com/openshift/api/config/v1"
 	machinev1 "github.com/openshift/api/machine/v1beta1"
-	operatorv1alpha1 "github.com/openshift/api/operator/v1alpha1"
+	operatorv1 "github.com/openshift/api/operator/v1"
 	"github.com/openshift/cluster-capi-operator/pkg/conversion/capi2mapi"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/klog"
@@ -229,7 +229,7 @@ func ClusterAPIMachineManagementEnabled(ctx context.Context, c client.Client) (b
 // CheckClusterAPIReconciled reports whether the desired, nonempty revision is fully applied.
 // Proxy changes do not necessarily create revisions; callers must also check proxy env vars.
 func CheckClusterAPIReconciled(ctx context.Context, c client.Client) error {
-	clusterAPI := &operatorv1alpha1.ClusterAPI{}
+	clusterAPI := &operatorv1.ClusterAPI{}
 
 	if err := c.Get(ctx, client.ObjectKey{Name: GlobalInfrastuctureName}, clusterAPI); err != nil {
 		return fmt.Errorf("getting ClusterAPI: %w", err)

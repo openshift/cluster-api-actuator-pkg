@@ -10,7 +10,7 @@ import (
 	"github.com/onsi/gomega"
 
 	configv1 "github.com/openshift/api/config/v1"
-	operatorv1alpha1 "github.com/openshift/api/operator/v1alpha1"
+	operatorv1 "github.com/openshift/api/operator/v1"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -413,7 +413,7 @@ type proxyTestClient struct {
 	proxy       *configv1.Proxy
 	version     *configv1.ClusterVersion
 	gate        *configv1.FeatureGate
-	clusterAPI  *operatorv1alpha1.ClusterAPI
+	clusterAPI  *operatorv1.ClusterAPI
 	deployments []appsv1.Deployment
 }
 
@@ -446,7 +446,7 @@ func (c *proxyTestClient) Get(_ context.Context, key client.ObjectKey, obj clien
 
 			return nil
 		}
-	case *operatorv1alpha1.ClusterAPI:
+	case *operatorv1.ClusterAPI:
 		if c.clusterAPI != nil {
 			*out = *c.clusterAPI.DeepCopy()
 
