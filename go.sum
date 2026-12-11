@@ -476,10 +476,10 @@ github.com/onsi/ginkgo/v2 v2.32.0 h1:Hw7s2pVrQo/8Yz5N77qdnpHaoc+c6cC9WIV1Jce+J6E
 github.com/onsi/ginkgo/v2 v2.32.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
 github.com/onsi/gomega v1.42.1 h1:iN1rCUX+44NZ1Dc97MPoeFYbFR0vh8zxoxMFwKdyZ6I=
 github.com/onsi/gomega v1.42.1/go.mod h1:REff/hsDsodHoKlWsP2mAPhu1+5/6hVYNf9rIEBpeSg=
-github.com/openshift/api v0.0.0-20261006163836-502232e87aad h1:1GLjeuqWV5BUEGivixoIblqID+0Ptebe7nS4VxgpLBg=
-github.com/openshift/api v0.0.0-20261006163836-502232e87aad/go.mod h1:2oI3aXQFDjjl7l4xA9ZPSkB+l+lyfWLg7P2sWg9yEvM=
-github.com/openshift/client-go v0.0.0-20261006222332-348fc1ca8bb1 h1:HpoDz9EFYX1ujThB6iTQULFIMhUkvo7BhQb/7HSYPy4=
-github.com/openshift/client-go v0.0.0-20261006222332-348fc1ca8bb1/go.mod h1:lFvdJoRyqXFPBtBOFrIo3aAhGutLblBULzdjC96NavI=
+github.com/openshift/api v0.0.0-20261126115430-68bf4d6368d4 h1:6OkUCWtQVSXhr5762vMaCq4G7oJyw8Z8C6lhECaeqr0=
+github.com/openshift/api v0.0.0-20261126115430-68bf4d6368d4/go.mod h1:2oI3aXQFDjjl7l4xA9ZPSkB+l+lyfWLg7P2sWg9yEvM=
+github.com/openshift/client-go v0.0.0-20261117110410-e591d492769c h1:cShcr5vTrCMiB7sTOexItcfFn5w2QO31SKYIjdUIgJk=
+github.com/openshift/client-go v0.0.0-20261117110410-e591d492769c/go.mod h1:dlG9gcaTGS201mWKOotdPoOEXA8lZM3hZQYyV4lAiEk=
 github.com/openshift/cluster-autoscaler-operator v0.0.1-0.20261012104908-49d03c60e05e h1:Iqkr0NVeYXfsEMYO83/ZT9fqt9J+5dO1i2Qo4WlzcNc=
 github.com/openshift/cluster-autoscaler-operator v0.0.1-0.20261012104908-49d03c60e05e/go.mod h1:h74leD5iVdy4HEaWeZLwVKYrUbzdyLnx5g6xpe7eNfE=
 github.com/openshift/cluster-capi-operator v0.0.0-20261023065107-a71ef0f1a5d0 h1:IuXJicL0zZKBZ/Uqp24F6FZMz0i7AkSISxKLaoRzLgs=
