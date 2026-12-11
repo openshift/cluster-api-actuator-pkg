@@ -15,7 +15,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/onsi/ginkgo/v2 v2.32.0
 	github.com/onsi/gomega v1.42.1
-	github.com/openshift/api v0.0.0-20261006163836-502232e87aad
+	github.com/openshift/api v0.0.0-20261126115430-68bf4d6368d4
 	github.com/openshift/cluster-api-actuator-pkg/testutils v0.0.0
 	github.com/openshift/cluster-autoscaler-operator v0.0.1-0.20261012104908-49d03c60e05e
 	github.com/openshift/cluster-capi-operator v0.0.0-20261023065107-a71ef0f1a5d0
@@ -230,7 +230,7 @@ require (
 	github.com/nishanths/predeclared v0.2.2 // indirect
 	github.com/nunnatsa/ginkgolinter v0.24.0 // indirect
 	github.com/oklog/ulid v1.3.1 // indirect
-	github.com/openshift/client-go v0.0.0-20261006222332-348fc1ca8bb1 // indirect
+	github.com/openshift/client-go v0.0.0-20261117110410-e591d492769c // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/peterbourgon/diskv v2.0.1+incompatible // indirect
 	github.com/pkg/errors v0.9.1 // indirect
