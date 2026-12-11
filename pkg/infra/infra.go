@@ -22,6 +22,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/uuid"
 	"k8s.io/klog"
 	runtimeclient "sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/envtest/komega"
 
 	"github.com/openshift/cluster-api-actuator-pkg/pkg/framework"
 	"github.com/openshift/cluster-api-actuator-pkg/pkg/framework/gatherer"
@@ -195,6 +196,8 @@ var _ = Describe("Managed cluster should", framework.LabelMAPI, func() {
 		client, err = framework.LoadClient()
 		Expect(err).ToNot(HaveOccurred(), "Controller-runtime client should be able to be created")
 
+		komega.SetClient(client)
+
 		// Reset the machineSet between each test
 		machineSet = nil
 
@@ -365,14 +368,9 @@ var _ = Describe("Managed cluster should", framework.LabelMAPI, func() {
 				Effect: corev1.TaintEffectNoSchedule,
 			}
 			By(fmt.Sprintf("updating node %q with taint: %v", node.Name, nodeTaint))
-			for {
+			Eventually(komega.Update(node, func() {
 				node.Spec.Taints = append(node.Spec.Taints, nodeTaint)
-				err = client.Update(ctx, node)
-				if !apierrors.IsConflict(err) {
-					break
-				}
-			}
-			Expect(err).NotTo(HaveOccurred(), "Node update should succeed")
+			}), framework.WaitMedium, framework.RetryMedium).Should(Succeed(), "Node update should succeed")
 
 			machineTaint := corev1.Taint{
 				Key:    fmt.Sprintf("from-machine-%v", string(uuid.NewUUID())),
@@ -380,14 +378,9 @@ var _ = Describe("Managed cluster should", framework.LabelMAPI, func() {
 				Effect: corev1.TaintEffectNoSchedule,
 			}
 			By(fmt.Sprintf("updating machine %q with taint: %v", machine.Name, machineTaint))
-			for {
+			Eventually(komega.Update(machine, func() {
 				machine.Spec.Taints = append(machine.Spec.Taints, machineTaint)
-				err = client.Update(ctx, machine)
-				if !apierrors.IsConflict(err) {
-					break
-				}
-			}
-			Expect(err).NotTo(HaveOccurred(), "Machine update should succeed")
+			}), framework.WaitMedium, framework.RetryMedium).Should(Succeed(), "Machine update should succeed")
 
 			var expectedTaints = sets.NewString("not-from-machine", machineTaint.Key)
 			Eventually(func() bool {
