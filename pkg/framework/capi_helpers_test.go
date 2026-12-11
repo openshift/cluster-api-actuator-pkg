@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	configv1 "github.com/openshift/api/config/v1"
-	operatorv1alpha1 "github.com/openshift/api/operator/v1alpha1"
+	operatorv1 "github.com/openshift/api/operator/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -19,8 +19,8 @@ func TestClusterAPIReconciled(t *testing.T) {
 		name       string
 		generation int64
 		observed   int64
-		desired    operatorv1alpha1.RevisionName
-		current    operatorv1alpha1.RevisionName
+		desired    operatorv1.RevisionName
+		current    operatorv1.RevisionName
 		wantError  bool
 	}{
 		{name: "ready", generation: 2, observed: 2, desired: revision2, current: revision2},
@@ -32,9 +32,9 @@ func TestClusterAPIReconciled(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			obj := &operatorv1alpha1.ClusterAPI{
+			obj := &operatorv1.ClusterAPI{
 				ObjectMeta: metav1.ObjectMeta{Name: "cluster", Generation: tt.generation},
-				Status: operatorv1alpha1.ClusterAPIStatus{
+				Status: operatorv1.ClusterAPIStatus{
 					ObservedRevisionGeneration: tt.observed,
 					DesiredRevision:            tt.desired,
 					CurrentRevision:            tt.current,
